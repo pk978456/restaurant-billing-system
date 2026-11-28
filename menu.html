@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management - Restaurant Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Menu Management</h1>
+            <nav>
+                <a href="index.html" class="nav-link">Billing Page</a>
+                <a href="sales.html" class="nav-link">Sales Report</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="menu-edit-section">
+                <h2>Add New Dish</h2>
+                <form class="add-dish-form" id="addDishForm">
+                    <div class="form-group">
+                        <label for="dishName">Dish Name:</label>
+                        <input type="text" id="dishName" name="dishName" required placeholder="Enter dish name">
+                    </div>
+                    <div class="form-group">
+                        <label for="dishPrice">Price (₹):</label>
+                        <input type="number" id="dishPrice" name="dishPrice" required min="0" step="0.01" placeholder="Enter price">
+                    </div>
+                    <div class="form-group form-group-image">
+                        <label for="dishImage">Dish Image:</label>
+                        <input type="file" id="dishImage" name="dishImage" accept="image/jpeg,image/jpg,image/png">
+                        <small>Accepted formats: JPG, PNG, JPEG</small>
+                        <div class="image-preview" id="addImagePreview"></div>
+                    </div>
+                    <button type="submit" class="btn btn-add-dish btn-large">Add Dish</button>
+                </form>
+            </section>
+
+            <section class="menu-list-section">
+                <h2>Current Menu Items</h2>
+                <div class="menu-list-wrapper">
+                    <table class="menu-table" id="menuTable">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuBody">
+                            <!-- Menu items will be dynamically generated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <h2>Edit Dish</h2>
+            <form id="editDishForm">
+                <div class="form-group">
+                    <label for="editDishName">Dish Name:</label>
+                    <input type="text" id="editDishName" name="editDishName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDishPrice">Price (₹):</label>
+                    <input type="number" id="editDishPrice" name="editDishPrice" required min="0" step="0.01">
+                </div>
+                <div class="form-group form-group-image">
+                    <label for="editDishImage">Dish Image:</label>
+                    <input type="file" id="editDishImage" name="editDishImage" accept="image/jpeg,image/jpg,image/png">
+                    <small>Accepted formats: JPG, PNG, JPEG. Leave empty to keep current image.</small>
+                    <div class="image-preview" id="editImagePreview">
+                        <img id="editCurrentImage" src="" alt="Current image" style="display: none;">
+                    </div>
+                </div>
+                <input type="hidden" id="editDishIndex">
+                <input type="hidden" id="editCurrentImageData">
+                <div class="edit-modal-actions">
+                    <button type="button" class="btn btn-cancel btn-large" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-save btn-large">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="menu.js"></script>
+</body>
+</html>

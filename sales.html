@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report - Restaurant Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Report</h1>
+            <nav>
+                <a href="index.html" class="nav-link">Billing Page</a>
+                <a href="menu.html" class="nav-link">Manage Menu</a>
+            </nav>
+        </header>
+
+        <main class="sales-main">
+            <!-- Filter Panel -->
+            <section class="filter-panel">
+                <h2>Filter Reports</h2>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <label>
+                            <input type="radio" name="filterType" value="daily" checked>
+                            <span>Daily Report</span>
+                        </label>
+                        <input type="date" id="dailyDate" class="filter-input">
+                    </div>
+                    <div class="filter-option">
+                        <label>
+                            <input type="radio" name="filterType" value="monthly">
+                            <span>Monthly Report</span>
+                        </label>
+                        <input type="month" id="monthlyDate" class="filter-input">
+                    </div>
+                    <div class="filter-option">
+                        <label>
+                            <input type="radio" name="filterType" value="yearly">
+                            <span>Yearly Report</span>
+                        </label>
+                        <select id="yearlyDate" class="filter-input">
+                            <!-- Years will be populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-generate btn-large" id="generateReport">Generate Report</button>
+            </section>
+
+            <!-- Report Results -->
+            <section class="report-results" id="reportResults" style="display: none;">
+                <!-- Summary Card -->
+                <div class="summary-card-large">
+                    <h2 id="reportTitle">Report Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-box">
+                            <span class="summary-label">Selected Period:</span>
+                            <span class="summary-value" id="selectedPeriod">-</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="summary-label">Total Items Sold:</span>
+                            <span class="summary-value" id="reportTotalItems">0</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="summary-label">Total Money Earned:</span>
+                            <span class="summary-value" id="reportTotalMoney">₹0.00</span>
+                        </div>
+                        <div class="summary-box">
+                            <span class="summary-label">Number of Bills:</span>
+                            <span class="summary-value" id="reportBillCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Sold List -->
+                <div class="items-sold-section">
+                    <h2>Items Sold</h2>
+                    <div class="items-list" id="itemsList">
+                        <!-- Items will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Bill Details Table -->
+                <div class="bill-details-section">
+                    <div class="table-header">
+                        <h2>Bill Details</h2>
+                        <button class="btn btn-print btn-large" id="printReport">Print Report</button>
+                    </div>
+                    <div class="report-table-wrapper">
+                        <table class="report-table" id="billDetailsTable">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Items Summary</th>
+                                    <th>Bill Total</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody id="billDetailsBody">
+                                <!-- Bill details will be dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="sales.js"></script>
+</body>
+</html>

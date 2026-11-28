@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Restaurant Billing System</h1>
+            <nav>
+                <a href="menu.html" class="nav-link">Manage Menu</a>
+                <a href="sales.html" class="nav-link">Sales Report</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="menu-section">
+                <h2>Menu</h2>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be dynamically generated -->
+                </div>
+            </section>
+
+            <section class="cart-section">
+                <h2>Order Cart</h2>
+                <div class="cart-container">
+                    <div class="cart-table-wrapper">
+                        <table class="cart-table" id="cartTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Line Total</th>
+                                    <th>Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartBody">
+                                <tr>
+                                    <td colspan="5" class="empty-cart">Your cart is empty</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bill-summary">
+                        <div class="bill-row total">
+                            <span>Total:</span>
+                            <span id="total">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-clear btn-large" id="clearBill">Clear Bill</button>
+                        <button class="btn btn-save btn-large" id="saveBill">Save Bill</button>
+                        <button class="btn btn-print btn-large" id="printReceipt">Print Bill</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="receipt-modal" id="receiptModal">
+        <div class="receipt-content">
+            <div class="receipt-header">
+                <h2>Restaurant Billing System</h2>
+                <p>Receipt</p>
+                <p class="receipt-date" id="receiptDate"></p>
+            </div>
+            <div class="receipt-body" id="receiptBody">
+                <!-- Receipt items will be dynamically generated -->
+            </div>
+            <div class="receipt-footer">
+                <div class="receipt-summary">
+                    <div class="receipt-row receipt-total">
+                        <span>Total:</span>
+                        <span id="receiptTotal">₹0.00</span>
+                    </div>
+                </div>
+                <p class="thank-you">Thank you for your order!</p>
+            </div>
+            <div class="receipt-actions">
+                <button class="btn btn-close btn-large" id="closeReceipt">Close</button>
+                <button class="btn btn-print-receipt btn-large" id="printReceiptBtn">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
